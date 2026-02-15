@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raccourcis Clavier Microsoft</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+    padding: 40px 10%;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #94a3b8;
+}
+
+/* BUTTONS */
+.software-selector {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.software-selector button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.software-selector button:hover {
+    background: #38bdf8;
+}
+
+.software-selector button.active {
+    background: #38bdf8;
+}
+
+/* SEARCH */
+.search-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* SHORTCUT CARDS */
+.shortcuts-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.shortcut-card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.shortcut-card:hover {
+    transform: translateY(-8px);
+}
+
+.shortcut-card h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.shortcut-card p {
+    color: #cbd5e1;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+    body {
+        padding: 20px;
+    }
+
+    .shortcut-card {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Raccourcis Clavier Microsoft</h1>
+    <p>Sélectionnez un logiciel pour afficher les raccourcis disponibles</p>
+</header>
+
+<div class="software-selector">
+    <button onclick="showShortcuts('word', this)">Word</button>
+    <button onclick="showShortcuts('excel', this)">Excel</button>
+    <button onclick="showShortcuts('powerpoint', this)">PowerPoint</button>
+</div>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Rechercher un raccourci...">
+</div>
+
+<div id="shortcutsContainer" class="shortcuts-container">
+    <!-- Les raccourcis s'affichent ici -->
+</div>
+
+<script>
+// --- DONNÉES RACCORCIS ---
+const shortcuts = {
+    word: [
+        { keys: "Ctrl + C", action: "Copier", category: "Édition" },
+        { keys: "Ctrl + V", action: "Coller", category: "Édition" },
+        { keys: "Ctrl + X", action: "Couper", category: "Édition" },
+        { keys: "Ctrl + Z", action: "Annuler", category: "Édition" },
+        { keys: "Ctrl + Y", action: "Rétablir", category: "Édition" },
+        { keys: "Ctrl + B", action: "Mettre en gras", category: "Formatage" },
+        { keys: "Ctrl + I", action: "Mettre en italique", category: "Formatage" },
+        { keys: "Ctrl + U", action: "Souligner", category: "Formatage" },
+        { keys: "Ctrl + S", action: "Enregistrer", category: "Fichier" },
+        { keys: "Ctrl + O", action: "Ouvrir un document", category: "Fichier" },
+        { keys: "Ctrl + N", action: "Nouveau document", category: "Fichier" },
+        { keys: "Ctrl + P", action: "Imprimer", category: "Fichier" },
+        { keys: "Ctrl + F", action: "Rechercher", category: "Navigation" },
+        { keys: "Ctrl + H", action: "Remplacer", category: "Navigation" },
+        { keys: "Ctrl + A", action: "Tout sélectionner", category: "Navigation" },
+        { keys: "Ctrl + Shift + L", action: "Liste à puces", category: "Formatage" },
+        { keys: "Ctrl + E", action: "Centrer le texte", category: "Formatage" },
+        { keys: "Ctrl + L", action: "Aligner à gauche", category: "Formatage" },
+        { keys: "Ctrl + R", action: "Aligner à droite", category: "Formatage" },
+        { keys: "Ctrl + J", action: "Justifier le texte", category: "Formatage" },
+        { keys: "Ctrl + K", action: "Insérer un lien", category: "Insertion" },
+        { keys: "Ctrl + Shift + N", action: "Style normal", category: "Formatage" },
+        { keys: "Ctrl + Shift + F", action: "Changer la police", category: "Formatage" },
+        { keys: "Ctrl + Shift + P", action: "Changer la taille de police", category: "Formatage" },
+        { keys: "Ctrl + Shift + >", action: "Augmenter la taille de police", category: "Formatage" },
+        { keys: "Ctrl + Shift + <", action: "Diminuer la taille de police", category: "Formatage" },
+        { keys: "Alt + Shift + D", action: "Insérer la date", category: "Insertion" },
+        { keys: "Alt + Shift + T", action: "Insérer l’heure", category: "Insertion" },
+        { keys: "Ctrl + Enter", action: "Saut de page", category: "Édition" },
+        { keys: "Ctrl + Shift + E", action: "Activer le suivi des modifications", category: "Révision" },
+        { keys: "Alt + Ctrl + I", action: "Mode aperçu", category: "Affichage" },
+        { keys: "Ctrl + Alt + 1", action: "Titre 1", category: "Formatage" },
+        { keys: "Ctrl + Alt + 2", action: "Titre 2", category: "Formatage" },
+        { keys: "Ctrl + Alt + 3", action: "Titre 3", category: "Formatage" },
+        { keys: "Ctrl + Shift + C", action: "Copier la mise en forme", category: "Formatage" },
+        { keys: "Ctrl + Shift + V", action: "Coller la mise en forme", category: "Formatage" },
+        { keys: "Alt + F8", action: "Macros", category: "Développement" },
+        { keys: "Ctrl + Alt + M", action: "Insérer un commentaire", category: "Révision" },
+        { keys: "Ctrl + Shift + *", action: "Afficher/Masquer les marques de paragraphe", category: "Affichage" },
+        { keys: "Ctrl + Shift + >/<", action: "Augmenter/diminuer police", category: "Formatage" }
+    ],
+
+    excel: [
+        { keys: "Ctrl + C", action: "Copier", category: "Édition" },
+        { keys: "Ctrl + V", action: "Coller", category: "Édition" },
+        { keys: "Ctrl + X", action: "Couper", category: "Édition" },
+        { keys: "Ctrl + Z", action: "Annuler", category: "Édition" },
+        { keys: "Ctrl + Y", action: "Rétablir", category: "Édition" },
+        { keys: "Ctrl + A", action: "Tout sélectionner", category: "Navigation" },
+        { keys: "Ctrl + F", action: "Rechercher", category: "Navigation" },
+        { keys: "Ctrl + H", action: "Remplacer", category: "Navigation" },
+        { keys: "Ctrl + T", action: "Créer un tableau", category: "Insertion" },
+        { keys: "Ctrl + Shift + L", action: "Activer/désactiver filtres", category: "Données" },
+        { keys: "F2", action: "Modifier cellule", category: "Édition" },
+        { keys: "Ctrl + 1", action: "Format cellule", category: "Formatage" },
+        { keys: "Ctrl + Shift + $", action: "Format monétaire", category: "Formatage" },
+        { keys: "Ctrl + Shift + %", action: "Format pourcentage", category: "Formatage" },
+        { keys: "Ctrl + Shift + #", action: "Format date", category: "Formatage" },
+        { keys: "Ctrl + ;", action: "Insérer la date", category: "Insertion" },
+        { keys: "Ctrl + :", action: "Insérer l'heure", category: "Insertion" },
+        { keys: "Ctrl + Space", action: "Sélectionner la colonne entière", category: "Navigation" },
+        { keys: "Shift + Space", action: "Sélectionner la ligne entière", category: "Navigation" },
+        { keys: "Ctrl + Arrow", action: "Aller à la dernière cellule remplie", category: "Navigation" },
+        { keys: "Alt + =", action: "Somme automatique", category: "Données" },
+        { keys: "Ctrl + Shift + +", action: "Insérer une cellule", category: "Édition" },
+        { keys: "Ctrl + -", action: "Supprimer une cellule", category: "Édition" },
+        { keys: "Ctrl + Page Up", action: "Aller à la feuille précédente", category: "Navigation" },
+        { keys: "Ctrl + Page Down", action: "Aller à la feuille suivante", category: "Navigation" },
+        { keys: "Ctrl + `", action: "Afficher formules", category: "Affichage" },
+        { keys: "Ctrl + 9", action: "Masquer la ligne", category: "Formatage" },
+        { keys: "Ctrl + 0", action: "Masquer la colonne", category: "Formatage" },
+        { keys: "Ctrl + Shift + 9", action: "Afficher la ligne", category: "Formatage" },
+        { keys: "Ctrl + Shift + 0", action: "Afficher la colonne", category: "Formatage" },
+        { keys: "Alt + Enter", action: "Nouvelle ligne dans une cellule", category: "Édition" },
+        { keys: "Ctrl + K", action: "Insérer un lien", category: "Insertion" },
+        { keys: "Ctrl + Shift + &", action: "Bordure", category: "Formatage" },
+        { keys: "Ctrl + Shift + _", action: "Supprimer les bordures", category: "Formatage" },
+        { keys: "Ctrl + 5", action: "Barrer le texte", category: "Formatage" },
+        { keys: "Ctrl + Shift + ~", action: "Format général", category: "Formatage" }
+    ],
+
+    powerpoint: [
+        { keys: "Ctrl + N", action: "Nouveau diaporama", category: "Fichier" },
+        { keys: "Ctrl + O", action: "Ouvrir un diaporama", category: "Fichier" },
+        { keys: "Ctrl + S", action: "Enregistrer", category: "Fichier" },
+        { keys: "Ctrl + P", action: "Imprimer", category: "Fichier" },
+        { keys: "Ctrl + M", action: "Nouvelle diapositive", category: "Insertion" },
+        { keys: "Ctrl + D", action: "Dupliquer la diapositive", category: "Édition" },
+        { keys: "Ctrl + C", action: "Copier", category: "Édition" },
+        { keys: "Ctrl + V", action: "Coller", category: "Édition" },
+        { keys: "Ctrl + X", action: "Couper", category: "Édition" },
+        { keys: "Ctrl + Z", action: "Annuler", category: "Édition" },
+        { keys: "Ctrl + Y", action: "Rétablir", category: "Édition" },
+        { keys: "F5", action: "Démarrer le diaporama", category: "Affichage" },
+        { keys: "Shift + F5", action: "Démarrer à la diapositive actuelle", category: "Affichage" },
+        { keys: "Ctrl + G", action: "Grouper les objets", category: "Formatage" },
+        { keys: "Ctrl + Shift + G", action: "Dissocier les objets", category: "Formatage" },
+        { keys: "Ctrl + K", action: "Insérer un lien", category: "Insertion" },
+        { keys: "Ctrl + A", action: "Tout sélectionner", category: "Navigation" },
+        { keys: "Ctrl + Shift + C", action: "Copier la mise en forme", category: "Formatage" },
+        { keys: "Ctrl + Shift + V", action: "Coller la mise en forme", category: "Formatage" },
+        { keys: "Ctrl + Shift + >/<", action: "Augmenter/diminuer la taille de police", category: "Formatage" },
+        { keys: "Ctrl + Shift + L", action: "Ajouter puces", category: "Formatage" },
+        { keys: "Ctrl + Shift + N", action: "Style normal", category: "Formatage" },
+        { keys: "Alt + F5", action: "Fenêtre présentateur", category: "Affichage" },
+        { keys: "Alt + Shift + D", action: "Insérer la date", category: "Insertion" },
+        { keys: "Alt + Shift + T", action: "Insérer l’heure", category: "Insertion" },
+        { keys: "Ctrl + Shift + F", action: "Changer la police", category: "Formatage" },
+        { keys: "Ctrl + Shift + P", action: "Changer taille de police", category: "Formatage" },
+        { keys: "Ctrl + B", action: "Gras", category: "Formatage" },
+        { keys: "Ctrl + I", action: "Italique", category: "Formatage" },
+        { keys: "Ctrl + U", action: "Souligner", category: "Formatage" }
+    ]
+};
+
+
+
+// --- FONCTIONS ---
+let currentSoftware = "";
+
+function showShortcuts(software, buttonElement) {
+    currentSoftware = software;
+
+    // Activer le bouton sélectionné
+    document.querySelectorAll(".software-selector button")
+        .forEach(btn => btn.classList.remove("active"));
+    buttonElement.classList.add("active");
+
+    displayShortcuts(shortcuts[software]);
+}
+
+function displayShortcuts(data) {
+    const container = document.getElementById("shortcutsContainer");
+    container.innerHTML = "";
+
+    data.forEach(shortcut => {
+        const div = document.createElement("div");
+        div.classList.add("shortcut-card");
+        div.innerHTML = `
+            <h3>${shortcut.keys}</h3>
+            <p>${shortcut.action}</p>
+        `;
+        container.appendChild(div);
+    });
+}
+
+// --- RECHERCHE ---
+document.getElementById("searchInput").addEventListener("input", function() {
+    const searchValue = this.value.toLowerCase();
+
+    if (!currentSoftware) return;
+
+    const filtered = shortcuts[currentSoftware].filter(shortcut =>
+        shortcut.keys.toLowerCase().includes(searchValue) ||
+        shortcut.action.toLowerCase().includes(searchValue)
+    );
+
+    displayShortcuts(filtered);
+});
+
+// --- Affiche Word par défaut ---
+window.addEventListener("DOMContentLoaded", () => {
+    const defaultButton = document.querySelector(".software-selector button");
+    if (defaultButton) showShortcuts('word', defaultButton);
+});
+</script>
+
+</body>
+</html>
